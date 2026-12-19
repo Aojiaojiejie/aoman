@@ -1,6 +1,6 @@
-# 傲慢 AOMAN
+# 傲慢
 
-**本地 MiniMax H3 音视频创作工坊** — PySide6 桌面客户端 + 本地 Web 界面 + [tela](https://github.com/sfumato-ai/tela) 推理引擎。
+**AOMAN · 本地 MiniMax H3 音视频创作工坊** — PySide6 桌面客户端 + 本地 Web 界面 + [tela](https://github.com/sfumato-ai/tela) 推理引擎。
 
 在 RTX 5070 Laptop 8 GB 显存上，通过流式加载、显存预算与 FP4 注意力完成 1344×768、24 fps、带声音的视频生成；全部计算在本机完成，素材与作品只保存在本地。
 
