@@ -1,0 +1,108 @@
+{
+  "files": {
+    "ffmpeg.exe": {
+      "size": 110590976,
+      "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07"
+    },
+    "ffprobe.exe": {
+      "size": 110374912,
+      "sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08"
+    },
+    "icon.ico": {
+      "size": 131114,
+      "sha256": "69a1376d4c9d7add7692e419cff37bf1b184593956b4b582ffe25663320a9233"
+    },
+    "tela/v0.5.21-cu134/assets/h3-act-scales.safetensors": {
+      "size": 3243080,
+      "sha256": "fca3cb231a28b72528f13956492d6c421f6f717bf0241a3e698e8488d6729bed"
+    },
+    "tela/v0.5.21-cu134/assets/h3-image-act-scales.safetensors": {
+      "size": 3243264,
+      "sha256": "91d5b2e27f58f7cd62214b92b1565bd4baf8e3ad88ca40b8c8feba7c0b4e084b"
+    },
+    "tela/v0.5.21-cu134/assets/qwen2-tokenizer/MANIFEST.json": {
+      "size": 410,
+      "sha256": "da615267d2490ad27d3e1d422b91e87cf5e69d03722a8a96dca41fdff3edec1b"
+    },
+    "tela/v0.5.21-cu134/assets/qwen2-tokenizer/merges.txt": {
+      "size": 1823226,
+      "sha256": "0de0bc38a29ea38eef099b677fa1ff52edd181e573529af26c4cd2136e233777"
+    },
+    "tela/v0.5.21-cu134/assets/qwen2-tokenizer/tokenizer_config.json": {
+      "size": 11106,
+      "sha256": "8ccf9ad86ad541e246d4d2bc59af729f21deaa4c05809d4f284934b5178c6c29"
+    },
+    "tela/v0.5.21-cu134/assets/qwen2-tokenizer/vocab.json": {
+      "size": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "tela/v0.5.21-cu134/assets/qwen3vl-act-scales.safetensors": {
+      "size": 4423136,
+      "sha256": "6406dfa126cc7a1d8cef76a70c55d4985531e607f48872facb1528621f1587ea"
+    },
+    "tela/v0.5.21-cu134/bin/cublasLt64_13.dll": {
+      "size": 493474416,
+      "sha256": "cad63434448e7141629e240ea093ad596a7ef6a0f67b468ba9bc1df6e1eeee33"
+    },
+    "tela/v0.5.21-cu134/bin/cudart64_13.dll": {
+      "size": 551024,
+      "sha256": "d26fd1c2629594759af569a5252f94e4568d4ebeca67dc323834deb141aa278a"
+    },
+    "tela/v0.5.21-cu134/bin/tela.dll": {
+      "size": 133457920,
+      "sha256": "99fca575761c252afc59366ef0324dc77433fc4e1679631389b383fa53f2599d"
+    },
+    "tela/v0.5.21-cu134/bin/tela.exe": {
+      "size": 134622208,
+      "sha256": "c1f8bbd71c552f70a9c65b52ce8b8e51e65b854c9da73a7a59ac8a05de54831f"
+    },
+    "tela/v0.5.21-cu134/include/tela/engine.h": {
+      "size": 8256,
+      "sha256": "01d43488baa5a6a7acd9885fe886649f0cec9b11a5bf7a680b9bde98cbfa643d"
+    },
+    "tela/v0.5.21-cu134/include/tela/w4a4_c.h": {
+      "size": 3261,
+      "sha256": "d3c8b012100a7a387f3c99f8dd2aaf40ac64f8dfbf679e5d4ecee7babf7a1136"
+    },
+    "tela/v0.5.21-cu134/lib/tela.lib": {
+      "size": 5754,
+      "sha256": "a2db0924a7b0e9bd732470c49892ded0e747e32b673df7edea8b8206e1ea590a"
+    },
+    "tela/v0.5.21-cu134/LICENSE": {
+      "size": 6717,
+      "sha256": "892a258332971a6794ba94e21a0465101a0c04f71834c4da1732c8a49bc6d60f"
+    },
+    "tela/v0.5.21-cu134/presets/anyflow2-ref2va.txt": {
+      "size": 187,
+      "sha256": "e482c7b825bdec00f4e90ea98224001bbd963d7635ce3d981fa37316a6e461a1"
+    },
+    "tela/v0.5.21-cu134/presets/anyflow2-t2va.txt": {
+      "size": 114,
+      "sha256": "41b8f6b1e31ca31d1e5d979edc6dc92b53bee3ea6f0a601934e1862835a8f16b"
+    },
+    "tela/v0.5.21-cu134/presets/default.txt": {
+      "size": 274,
+      "sha256": "2449a5b98c8ecf12bc06361c75fb08750bf1fe86b7482dc9ae393b8fa5c7625e"
+    },
+    "tela/v0.5.21-cu134/presets/ideogram4.6.txt": {
+      "size": 95,
+      "sha256": "ea619240e0c977ad6c9cce4ab66fd5c9be079dcc1a4b1bea6805ba2f31ecd068"
+    },
+    "tela/v0.5.21-cu134/presets/viggle-remake.txt": {
+      "size": 162,
+      "sha256": "3d2b7811f02cc25b6a031c43ad97f661eef37c923bf8c866a248c1f3b2a1ef5a"
+    },
+    "tela/v0.5.21-cu134/THIRD_PARTY_NOTICES.txt": {
+      "size": 9009,
+      "sha256": "bc039f8842b8c7c1f025f861f304c920190cd7b607f918e5144b0b1b42047429"
+    },
+    "傲慢V1.5.exe": {
+      "size": 221550152,
+      "sha256": "01d9ea36018e66831f60b1f4e4864253996297db911d15a07866092d4442e34b"
+    },
+    "卸载傲慢.exe": {
+      "size": 46871824,
+      "sha256": "20b686465dc8274ab46c8bc75c47b958add5beb03dcead07a81729e949428f34"
+    }
+  }
+}

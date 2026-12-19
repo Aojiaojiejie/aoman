@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Build installer package and release zip
+        shell: pwsh
+        run: ./scripts/build.ps1 -Python python -Zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          $assets = @(Get-ChildItem dist/AomanV*-win64.zip, dist/SHA256SUMS.txt | ForEach-Object { $_.FullName })
+          if ($assets.Count -lt 2) { throw 'release assets missing' }
+          gh release create $env:TAG @assets --generate-notes --title "AOMAN $env:TAG"

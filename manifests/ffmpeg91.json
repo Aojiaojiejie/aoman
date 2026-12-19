@@ -1,0 +1,16 @@
+{
+  "parallel": 1,
+  "files": [
+    {
+      "dest": "downloads/ffmpeg/ffmpeg-9.1-essentials_build.7z",
+      "urls": [
+        "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.7z",
+        "https://gh-proxy.com/https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.7z",
+        "https://gh.nxnow.top/https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.7z"
+      ],
+      "size": 36671021,
+      "sha256": "835b9a733445ba7a56a37a26cf7bde84e2f3ce7da2a8ec984276bb2abb1b922c",
+      "conns": 12
+    }
+  ]
+}

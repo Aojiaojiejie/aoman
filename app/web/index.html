@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>傲慢 · AOMAN — MINIMAX H3 STUDIO</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="/icon.png" class="brand-icon" alt="傲慢">
+      <div class="brand-text">
+        <div class="brand-name">傲慢</div>
+        <div class="brand-la">AOMAN · MINIMAX H3</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-page="overview">
+        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+        <span class="nav-label">总览</span><span class="nav-en">OVERVIEW</span>
+      </button>
+      <button class="nav-item" data-page="studio">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5 14.4 9l5.6.5-4.2 3.7 1.2 5.6L12 15.9 7 18.8l1.2-5.6L4 9.5 9.6 9 12 3.5Z"/></svg>
+        <span class="nav-label">创作台</span><span class="nav-en">STUDIO</span>
+      </button>
+      <button class="nav-item" data-page="library">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5Zm2 2v10h12V7H6Zm3 1.8 5 3.2-5 3.2V8.8Z"/></svg>
+        <span class="nav-label">片库</span><span class="nav-en">LIBRARY</span>
+      </button>
+      <button class="nav-item" data-page="models">
+        <svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 2.3L17.8 8 12 11.4 6.2 8 12 5.3ZM6 9.8l5 2.9v5.7l-5-2.6V9.8Zm7 8.6v-5.7l5-2.9v6l-5 2.6Z"/></svg>
+        <span class="nav-label">模型</span><span class="nav-en">MODEL PACK</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24"><path d="M10.9 3h2.2l.5 2.4c.6.2 1.1.4 1.6.7l2.2-1.1 1.6 1.6-1.1 2.2c.3.5.5 1 .7 1.6l2.4.5v2.2l-2.4.5c-.2.6-.4 1.1-.7 1.6l1.1 2.2-1.6 1.6-2.2-1.1c-.5.3-1 .5-1.6.7l-.5 2.4h-2.2l-.5-2.4c-.6-.2-1.1-.4-1.6-.7l-2.2 1.1-1.6-1.6 1.1-2.2c-.3-.5-.5-1-.7-1.6L3 13.1v-2.2l2.4-.5c.2-.6.4-1.1.7-1.6L5 6.6 6.6 5l2.2 1.1c.5-.3 1-.5 1.6-.7L10.9 3ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+        <span class="nav-label">设置</span><span class="nav-en">SYSTEM</span>
+      </button>
+    </nav>
+    <div class="side-bottom">
+      <div class="side-rule"></div>
+      <button class="side-engine" id="sideEngine" data-goto="settings" title="查看引擎详情">
+        <span class="dot idle" id="sideDot"></span>
+        <div class="side-engine-text">
+          <div class="side-engine-title" id="sideEngineTitle">引擎未启动</div>
+          <div class="side-engine-sub" id="sideEngineSub">TELA · :8765</div>
+        </div>
+        <span class="chev">›</span>
+      </button>
+      <div class="side-version">v1.5 · 本地私有创作台</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-heading">
+        <div class="eyebrow" id="pageEyebrow">AOMAN PRIVATE STUDIO</div>
+        <h1 id="pageTitle">总览</h1>
+      </div>
+      <div class="top-actions">
+        <div class="status-chip" id="engineChip"><span class="dot idle"></span><span id="engineChipText">引擎未启动</span></div>
+        <button class="btn ghost small" id="quickStartBtn">启动引擎</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="page" id="page-overview">
+        <div class="hero card">
+          <div class="hero-glow"></div>
+          <div class="hero-left">
+            <div class="hero-kicker">AOMAN PRIVATE STUDIO · 本地 · 私有 · 低显存调优</div>
+            <h2>把脑海里的画面，<br>变成眼前的<em>作品</em>。</h2>
+            <p class="hero-sub">MiniMax H3 · DMAD 四步加速 · TELA 引擎 —— 在 8GB 显存里，装下一整个影像宇宙。</p>
+            <div class="hero-actions">
+              <button class="btn primary" data-goto="studio">开始创作</button>
+              <button class="btn ghost" data-goto="models">模型与引擎</button>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="hero-ring"></div>
+            <img src="/icon.png" alt="傲慢">
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat">
+            <div class="stat-label">图形处理器</div>
+            <div class="stat-value" id="statGpu">检测中…</div>
+            <div class="stat-sub" id="statGpuSub">—</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">显存预算</div>
+            <div class="stat-value" id="statVram">—</div>
+            <div class="stat-sub" id="statVramSub">流式加载 · 低显存优化</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">模型包</div>
+            <div class="stat-value" id="statModels">—</div>
+            <div class="stat-sub" id="statModelsSub">—</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">片库</div>
+            <div class="stat-value" id="statLibrary">—</div>
+            <div class="stat-sub" id="statLibrarySub">—</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>模型就绪度</h3>
+              <button class="link" data-goto="models">查看全部</button>
+            </div>
+            <div id="overviewModels" class="model-mini-list"><div class="muted">读取中…</div></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>引擎与硬件</h3>
+              <button class="link" data-goto="settings">设置</button>
+            </div>
+            <div id="overviewHardware" class="kv-list"><div class="muted">读取中…</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>最近作品</h3>
+            <button class="link" data-goto="library">进入片库</button>
+          </div>
+          <div id="overviewWorks" class="recent-grid"><div class="muted">还没有作品。第一帧，等你落下。</div></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page-studio">
+        <div class="studio-grid">
+          <div class="studio-main">
+            <div class="card">
+              <div class="card-head">
+                <h3><span class="num">01</span> 创意描述</h3>
+                <span class="hint">支持中英文 · 参考生视频建议六段式结构</span>
+              </div>
+              <div class="prompt-tools">
+                <span class="tool-label">提示词模板</span>
+                <button class="chip-btn" data-template="ref">参考生视频 · Ref2VA</button>
+                <button class="chip-btn" data-template="t2v">文生视频 · FL2VA</button>
+                <button class="chip-btn" data-template="flf">首尾帧过渡</button>
+                <button class="chip-btn" data-template="travel">山海旅拍</button>
+                <button class="chip-btn" data-template="cyber">赛博雨夜</button>
+                <button class="chip-btn" data-template="product">产品广告</button>
+                <button class="chip-btn" data-template="portrait">人像特写</button>
+                <button class="chip-btn" data-template="guofeng">东方美学</button>
+                <button class="chip-btn" data-template="long15">15 秒四节拍</button>
+                <button class="chip-btn subtle" data-template="clear">清空</button>
+              </div>
+              <textarea id="prompt" spellcheck="false" placeholder="描述你想看到的画面、镜头运动、光影、人物台词与声音……"></textarea>
+              <div class="prompt-foot">
+                <span id="promptCount">0 / 20000</span>
+                <div class="prompt-foot-right">
+                  <button class="link hidden" id="undoPromptBtn" type="button">撤销上一次修改</button>
+                  <button class="ai-btn" id="aiOptimizeBtn" type="button">✦ AI 优化提示词</button>
+                </div>
+              </div>
+              <div class="prompt-tip">画面、动作、镜头、光线、声音 —— 写清五件事，成片更稳定。也可以只写一个想法，交给 AI 扩写成拍摄级提示词。</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3><span class="num">02</span> 参考素材</h3>
+                <span class="hint">图片 / 视频 / 音频 分开上传 · 每类最多 3 个 · 单文件上限 800 MB</span>
+              </div>
+              <div class="ref-kind-grid">
+                <div class="ref-kind" data-kind="image">
+                  <div class="ref-kind-head"><span class="ref-kind-title">参考图片</span><span class="ref-kind-count" id="refCountImage">0 / 3</span></div>
+                  <div class="ref-zone" id="refZoneImage">
+                    <button class="upload-btn" id="refAddImage" type="button">＋ 添加图片</button>
+                    <span class="hint">PNG / JPG / WEBP / BMP</span>
+                    <input type="file" id="refInputImage" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden>
+                  </div>
+                  <div id="refListImage" class="ref-list kind-list"></div>
+                </div>
+                <div class="ref-kind" data-kind="video">
+                  <div class="ref-kind-head"><span class="ref-kind-title">参考视频</span><span class="ref-kind-count" id="refCountVideo">0 / 3</span></div>
+                  <div class="ref-zone" id="refZoneVideo">
+                    <button class="upload-btn" id="refAddVideo" type="button">＋ 添加视频</button>
+                    <span class="hint">MP4 / MOV / WEBM / MKV</span>
+                    <input type="file" id="refInputVideo" accept="video/mp4,video/quicktime,video/webm,video/x-matroska" multiple hidden>
+                  </div>
+                  <div id="refListVideo" class="ref-list kind-list"></div>
+                </div>
+                <div class="ref-kind" data-kind="audio">
+                  <div class="ref-kind-head"><span class="ref-kind-title">参考音频</span><span class="ref-kind-count" id="refCountAudio">0 / 3</span></div>
+                  <div class="ref-zone" id="refZoneAudio">
+                    <button class="upload-btn" id="refAddAudio" type="button">＋ 添加音频</button>
+                    <span class="hint">WAV / MP3 / FLAC / M4A / OGG</span>
+                    <input type="file" id="refInputAudio" accept="audio/wav,audio/mpeg,audio/flac,audio/mp4,audio/ogg" multiple hidden>
+                  </div>
+                  <div id="refListAudio" class="ref-list kind-list"></div>
+                </div>
+              </div>
+              <div class="frame-row">
+                <div class="frame-box">
+                  <div class="frame-label">首帧 <span>可选 · 用于 FL2VA 开场</span></div>
+                  <div id="firstFrameSlot" class="frame-slot"></div>
+                  <input type="file" id="firstFrameInput" accept="image/*" hidden>
+                </div>
+                <div class="frame-box">
+                  <div class="frame-label">尾帧 <span>可选 · 与首帧一起做平滑过渡</span></div>
+                  <div id="lastFrameSlot" class="frame-slot"></div>
+                  <input type="file" id="lastFrameInput" accept="image/*" hidden>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3><span class="num">03</span> 画面参数</h3>
+                <span class="hint">低显存调优预设 · DMAD 四步加速 LoRA</span>
+              </div>
+              <div class="form-grid three">
+                <div class="field">
+                  <label>分辨率</label>
+                  <select id="fSize">
+                    <option value="1344x768">1344 × 768 · 横屏</option>
+                    <option value="768x1344">768 × 1344 · 竖屏</option>
+                    <option value="736x1312">736 × 1312 · 竖屏轻量</option>
+                    <option value="1280x704">1280 × 704 · 横屏轻量</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>时长</label>
+                  <select id="fFrames">
+                    <option value="73">约 3 秒 · 73 帧</option>
+                    <option value="124">约 5 秒 · 124 帧</option>
+                    <option value="209">约 9 秒 · 209 帧</option>
+                    <option value="362">约 15 秒 · 362 帧 · 长视频</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>采样步数</label>
+                  <select id="fSteps">
+                    <option value="4">4 步 · 快速</option>
+                    <option value="8">8 步 · 精细</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>音频</label>
+                  <select id="fAudio">
+                    <option value="generate">生成音频</option>
+                    <option value="none">无声</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>随机种子</label>
+                  <div class="seed-row">
+                    <input id="fSeed" type="number" value="-1" min="-1" max="2147483647" step="1">
+                    <button class="icon-btn" id="seedRandom" title="换一个随机种子" type="button">↻</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>采样配置</label>
+                  <div class="readonly-pill">LCM · Shift 12/2 · CFG 1.0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-side">
+            <div class="card create-card">
+              <div class="create-head"><span>准备就绪</span><span class="dot ok" id="createDot"></span></div>
+              <p class="create-sub" id="createSub">4 步 · 1344×768 · 5 秒 · 有声</p>
+              <button class="btn primary big" id="generateBtn">开始创作</button>
+              <div class="create-note" id="createNote">引擎状态读取中…</div>
+            </div>
+
+            <div class="card" id="taskCard">
+              <div class="card-head">
+                <h3>当前任务</h3>
+                <span class="pill" id="taskBadge">空闲</span>
+              </div>
+              <div id="taskBody" class="task-empty">还没有任务。写下创意，点击「开始创作」。</div>
+            </div>
+
+            <div class="card guide-card">
+              <div class="card-head"><h3>提示词速写</h3></div>
+              <ul class="tips">
+                <li><b>Ref2VA</b>：用 <code>[Shot 1]</code> 与 <code>[Shot 2] At 00:02.500,</code> 切分镜头，结尾附上 <code>overall_soundscape:</code> 与 <code>non_diegetic_music:</code>。</li>
+                <li>对白格式：<code>(S1) says: &lt;d&gt;[Chinese] 台词&lt;/d&gt;</code>。</li>
+                <li>镜头语言写清景别、机位、运动、光线与材质，避免堆砌空泛形容词。</li>
+                <li>首尾帧用于 FL2VA 衔接；参考素材按图片 → 视频 → 音频排列更稳定。</li>
+                <li>8GB 显存建议先跑 <b>4 步 · 124 帧 · 1344×768</b>，再尝试 8 步与更长时长。</li>
+                <li><b>15 秒长视频</b>：选择 362 帧，并将显存预算设为 <b>8 GB</b>；建议使用「15 秒四节拍」模板，用 <code>||</code> 分隔 4 个节拍，约 7–10 分钟完成。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page-library">
+        <div class="lib-head">
+          <div>
+            <h2>片库</h2>
+            <p>本地作品直接播放 · 视频文件保存在 <code>data\outputs</code>，无需下载</p>
+          </div>
+          <div class="head-actions">
+            <span class="hint" id="libraryCountLabel"></span>
+            <button class="btn ghost small" id="openOutputsBtn">打开输出文件夹</button>
+          </div>
+        </div>
+        <div class="player-layout">
+          <section class="card player-card">
+            <div class="player-stage" id="playerStage">
+              <video id="libraryPlayer" class="library-player hidden" controls playsinline preload="metadata"></video>
+              <div class="player-empty" id="playerEmpty">从右侧列表选择一部作品开始播放</div>
+            </div>
+            <div class="player-info">
+              <div class="player-title-row">
+                <h3 id="playerTitle">未选择作品</h3>
+                <span class="hint" id="playerTime"></span>
+              </div>
+              <div id="playerMeta" class="lib-meta"></div>
+              <div id="playerPrompt" class="player-prompt"></div>
+            </div>
+          </section>
+          <aside class="card playlist-card">
+            <div class="card-head">
+              <h3>全部作品</h3>
+              <span class="pill" id="playlistCount">0</span>
+            </div>
+            <div id="libraryList" class="playlist"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page-models">
+        <div class="card pack-card">
+          <div class="pack-main">
+            <div class="hero-kicker">LOW-VRAM TUNED PACK</div>
+            <h2>MiniMax H3 低显存调优模型包</h2>
+            <p>混合主模型（b25–49 Ref2VA 融合 FL2VA）+ Qwen3-VL 32B INT8 文本编码器 + 视频 / 音频 VAE + DMAD 四步 LoRA，全部就位后即可在本地离线创作。</p>
+            <div class="pack-tags">
+              <span class="tag">19.5 GB 混合主干</span><span class="tag">DMAD 4-Step</span><span class="tag">音画同步</span><span class="tag">LCM · Shift 12/2</span>
+            </div>
+          </div>
+          <div class="ring" id="modelRing"><div class="ring-inner"><span id="modelRingText">5/5</span><small>就绪</small></div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>模型文件</h3>
+            <div class="head-actions">
+              <button class="btn ghost small" id="verifyModelsBtn">重新校验</button>
+              <button class="btn primary small" id="downloadModelsBtn">下载缺失模型</button>
+            </div>
+          </div>
+          <div id="modelList" class="model-list"><div class="muted">读取中…</div></div>
+          <div id="downloadBox" class="download-box hidden">
+            <div class="dl-head"><span id="dlLabel">准备下载…</span><span id="dlPercent">0%</span></div>
+          <progress class="progress" id="dlFill" max="100" value="0"></progress>
+            <div class="dl-meta"><span id="dlSize">—</span><span id="dlSpeed">—</span><button class="link" id="dlCancelBtn">取消</button></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><h3>为什么是这套组合</h3></div>
+            <p class="para">主模型 <code>b25–49</code> 把 Ref2VA 的 25–49 层融入 FL2VA 主干，一份权重即可覆盖「文生视频」与「参考生视频」两种模式；配套的 DMAD 四步 LoRA 将采样压缩到 4 步，并给出 8GB 显存可参考的 <code>12/2</code> shift 与 LCM 采样配置。</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>低显存调优说明</h3></div>
+            <p class="para" id="modelLowVramNote">TELA 0.5.21 支持 INT8 权重流式加载、主机内存预算与 NVMe 溢出。当前机器为 RTX 5070 Laptop 8GB 显存 + 32GB 内存，模型加载时 27GB 文本编码器会触发部分权重溢出，首次加载需要耐心等待；生成阶段采用 INT8 + DMAD 4 步，优先使用 124 帧 / 1344×768 验证效果。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3>引擎连接</h3>
+              <span class="pill" id="settingsEngineBadge">读取中</span>
+            </div>
+            <div class="form-grid two">
+              <div class="field span2">
+                <label>tela.exe 路径</label>
+                <input id="setTelaExe" spellcheck="false" readonly>
+              </div>
+              <div class="field span2">
+                <label>模型目录</label>
+                <input id="setModelsDir" spellcheck="false" readonly>
+              </div>
+              <div class="field">
+                <label>引擎端口</label>
+                <input id="setPort" type="number" min="1024" max="65535">
+              </div>
+              <div class="field">
+                <label>显存预算</label>
+                <select id="setVram">
+                  <option value="">自动</option>
+                  <option value="4gb">4 GB</option>
+                  <option value="6gb">6 GB</option>
+                  <option value="8gb">8 GB</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>内存预算</label>
+                <select id="setRam">
+                  <option value="">自动</option>
+                  <option value="8gb">8 GB</option>
+                  <option value="12gb">12 GB</option>
+                  <option value="16gb">16 GB</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>LoRA 强度</label>
+                <input id="setLoraStrength" type="number" step="0.05" min="0.1" max="2">
+              </div>
+            </div>
+            <label class="toggle-line"><input type="checkbox" id="setAttnFp4"> FP4 注意力加速（RTX 50 系 / Blackwell，实测约提速 18%，需重启引擎）</label>
+            <div class="engine-actions">
+              <button class="btn primary" id="saveSettingsBtn">保存设置</button>
+              <button class="btn ghost" id="restartEngineBtn">重启引擎</button>
+              <button class="btn ghost danger" id="stopEngineBtn">停止引擎</button>
+            </div>
+            <p class="fine-print">引擎与模型路径由安装目录托管，运行时不可修改；修改端口、显存 / 内存预算、LoRA 强度或 FP4 加速后，需要重启引擎生效。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>引擎控制</h3>
+              <span class="hint" id="settingsEngineInfo">—</span>
+            </div>
+            <div id="settingsEngineDetail" class="kv-list"><div class="muted">读取中…</div></div>
+            <div class="engine-actions">
+              <button class="btn ghost" id="freeVramBtn">释放显存缓存</button>
+              <button class="btn ghost" id="openDataBtn">打开数据目录</button>
+              <button class="btn ghost" id="openModelsBtn2">打开模型目录</button>
+            </div>
+          </div>
+
+          <div class="card settings-wide">
+            <div class="card-head">
+              <h3>AI 提示词优化</h3>
+              <span class="pill" id="aiKeyBadge">未配置</span>
+            </div>
+            <div class="ai-settings-row">
+              <div class="field ai-key-field">
+                <label for="aiApiKeyInput">DeepSeek API Key（只写不回显，本地加密保存）</label>
+                <input id="aiApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+              </div>
+              <div class="ai-settings-actions">
+                <button class="btn primary small" id="saveAiKeyBtn" type="button">保存 Key</button>
+                <button class="btn ghost small danger" id="clearAiKeyBtn" type="button">清除 Key</button>
+              </div>
+            </div>
+            <p class="fine-print">模型固定为 <code>deepseek-flash</code>（api.deepseek.com）。密钥经 Windows DPAPI 加密后保存在本地数据目录，不会回显到界面，也不会写入日志或作品数据。</p>
+          </div>
+
+          <div class="card settings-wide">
+            <div class="card-head"><h3>默认创作参数</h3></div>
+            <div class="form-grid four">
+              <div class="field">
+                <label>默认分辨率</label>
+                <select id="setDefaultSize">
+                  <option value="1344x768">1344 × 768 · 横屏</option>
+                  <option value="768x1344">768 × 1344 · 竖屏</option>
+                  <option value="736x1312">736 × 1312 · 竖屏轻量</option>
+                  <option value="1280x704">1280 × 704 · 横屏轻量</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>默认时长</label>
+                <select id="setDefaultFrames">
+                  <option value="73">约 3 秒 · 73 帧</option>
+                  <option value="124">约 5 秒 · 124 帧</option>
+                  <option value="209">约 9 秒 · 209 帧</option>
+                  <option value="362">约 15 秒 · 362 帧 · 长视频</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>默认步数</label>
+                <select id="setDefaultSteps">
+                  <option value="4">4 步 · 快速</option>
+                  <option value="8">8 步 · 精细</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>默认音频</label>
+                <select id="setDefaultAudio">
+                  <option value="generate">生成音频</option>
+                  <option value="none">无声</option>
+                </select>
+              </div>
+            </div>
+            <label class="toggle-line"><input type="checkbox" id="setAutoStart"> 启动应用时自动加载 tela 引擎（8GB 显存首次加载约需几十秒）</label>
+          </div>
+
+          <div class="card settings-wide">
+            <div class="card-head">
+              <h3>引擎日志</h3>
+              <button class="link" id="refreshLogsBtn">刷新</button>
+            </div>
+            <pre id="engineLogBox" class="log-box">加载中…</pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="toasts"></div>
+<div id="confirmModal" class="modal confirm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-backdrop" data-confirm="0"></div>
+  <div class="confirm-box">
+    <div class="confirm-icon" id="confirmIcon">?</div>
+    <div class="confirm-body">
+      <h3 id="confirmTitle">确认操作</h3>
+      <p id="confirmMessage"></p>
+    </div>
+    <div class="confirm-actions">
+      <button class="btn ghost small" id="confirmCancel" type="button">取消</button>
+      <button class="btn primary small" id="confirmOk" type="button">确定</button>
+    </div>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

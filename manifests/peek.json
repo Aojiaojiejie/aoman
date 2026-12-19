@@ -1,0 +1,10 @@
+[
+  {
+    "name": "main_hybrid",
+    "url": "https://www.modelscope.cn/api/v1/models/alex191/minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors/repo?Revision=master&FilePath=minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors&download=true"
+  },
+  {
+    "name": "lora_dmad4",
+    "url": "https://www.modelscope.cn/api/v1/models/ZhengmingYu-Community/DMAD/repo?Revision=master&FilePath=minimax_h3%2Fdmad_minimax_h3_4step_full_critic_comfyui.safetensors&download=true"
+  }
+]

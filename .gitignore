@@ -1,0 +1,49 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- Build outputs & fetched dependencies ----
+build/
+dist/
+downloads/
+tela/
+models/
+tools/ffmpeg/
+
+# ---- Local runtime data ----
+data/
+outputs/
+logs/
+cache/
+client/
+
+# ---- Binaries & archives (distributed via GitHub Releases) ----
+*.exe
+*.zip
+*.7z
+*.whl
+*.safetensors
+*.mp4
+
+# ---- Secrets ----
+.env
+.env.*
+*.pem
+*.key
+
+# ---- Logs / temp ----
+*.log
+*.tmp
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

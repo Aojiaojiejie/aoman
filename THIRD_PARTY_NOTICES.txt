@@ -1,0 +1,60 @@
+傲慢 AOMAN V1.5 — Third-Party Notices
+=====================================
+
+傲慢 AOMAN's own source code is licensed under the Apache License 2.0 (see LICENSE).
+This file covers third-party components that the application bundles, downloads, or
+invokes. Their licenses remain with their respective authors.
+
+1. tela (MiniMax-H3 local inference engine)
+   - Project: https://github.com/sfumato-ai/tela
+   - Bundled version: v0.5.21-cu134 (Windows x86_64, CUDA 13.4 build)
+   - License: Business Source License 1.1 (BSL 1.1); Licensor: ScrapeGraphAI Inc.
+     (d/b/a Sfumato AI). Full text: licenses/tela-BSL-1.1.txt
+     Upstream third-party notices: licenses/tela-THIRD_PARTY_NOTICES.txt
+   - BSL 1.1 is NOT an OSI-approved open-source license. It permits copying, modification,
+     redistribution and non-production use. Production use is granted under the
+     Additional Use Grant: personal / non-commercial use, academic or non-profit research,
+     or an individual / entity whose Total Finances are below USD 1,000,000. Larger
+     commercial use requires a commercial license from the Licensor
+     (enterprise@scrapegraphai.com). On 2030-12-07 (Change Date) this version converts
+     to Apache License 2.0.
+   - The Apache-2.0 license of 傲慢 AOMAN does not apply to tela. Release packages include
+     tela's LICENSE and THIRD_PARTY_NOTICES.txt unmodified in
+     payload/tela/v0.5.21-cu134/.
+
+2. FFmpeg 9.1 essentials build (ffmpeg.exe / ffprobe.exe)
+   - Project: https://ffmpeg.org/
+   - Windows build: https://www.gyan.dev/ffmpeg/builds/ (essentials build by Gyan Doshi)
+   - License: GNU General Public License v3.0 — full text: licenses/GPL-3.0.txt
+   - The binaries are included unmodified in the installer payload (payload/ffmpeg.exe,
+     payload/ffprobe.exe) and installed under <ROOT>/tools/ffmpeg/ and the tela bin
+     directory. They are invoked as separate processes for MP4 muxing and media probing.
+   - Corresponding source for FFmpeg 9.1: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+     (Windows build scripts: https://github.com/GyanD/codexffmpeg). The exact archive
+     used by the build is pinned in manifests/ffmpeg91.json by size and SHA-256.
+
+3. PySide6 6.12.0 / Qt / Qt WebEngine
+   - Project: https://doc.qt.io/qtforpython-6/ and https://www.qt.io/
+   - License: LGPL v3 / GPL v3 — LGPL-3.0 text: licenses/LGPL-3.0.txt
+     (GPL-3.0 text: licenses/GPL-3.0.txt)
+   - The PyInstaller-bundled desktop client and installers include PySide6/Qt binaries.
+     Qt is a trademark of The Qt Company Ltd. Full Qt license texts and copyright notices
+     ship in the PySide6 wheel (PySide6/Qt/lib) and at https://www.qt.io/licensing/.
+     Under LGPL v3 you may replace the bundled Qt libraries with your own compatible
+     build; the PyInstaller onefile executable unpacks them to a temporary directory at
+     runtime.
+
+4. Python / CPython
+   - Project: https://www.python.org/
+   - The PyInstaller-bundled executables embed the CPython runtime under the
+     Python Software Foundation License Version 2.
+
+5. MiniMax H3 model weights (downloaded separately, not included in the installer)
+   - The app downloads five safetensors files from ModelScope community repositories
+     (manifest: manifests/models.json, pinned by size and SHA-256). They are not hosted
+     by this project and are not official MiniMax distributions; each file remains
+     subject to the terms of its ModelScope repository and to the MiniMax H3 model
+     license. Review those terms before use.
+
+6. Icon and application artwork
+   - Original artwork created for this project; generated assets live in app/assets/.

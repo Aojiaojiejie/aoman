@@ -1,0 +1,7 @@
+# 傲慢 AOMAN runtime and build dependencies (Windows x64, Python 3.13).
+# Backend (app/backend/server.py) uses only the Python standard library.
+# The desktop shell and installers require PySide6 (Qt Widgets + Qt WebEngine).
+PySide6==6.12.0
+PyInstaller==6.22.3
+# Icon rasterization only (app/assets/icon.png and icon.ico are committed).
+Pillow==12.3.0

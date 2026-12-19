@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "dest": "tela/tela-windows-x86_64-cu134-v0.5.21.zip",
+      "urls": [
+        "https://github.com/sfumato-ai/tela/releases/download/v0.5.21/tela-windows-x86_64-cu134.zip",
+        "https://gh-proxy.com/https://github.com/sfumato-ai/tela/releases/download/v0.5.21/tela-windows-x86_64-cu134.zip",
+        "https://gh.nxnow.top/https://github.com/sfumato-ai/tela/releases/download/v0.5.21/tela-windows-x86_64-cu134.zip"
+      ],
+      "size": 479485050,
+      "sha256": "44669d715816fa1e16beb6280f7038b1ba4117d0d5d1da2921e0be25feae996b"
+    }
+  ]
+}

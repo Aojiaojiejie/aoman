@@ -1,0 +1,27 @@
+[
+  {
+    "dest": "models/tela/diffusion_models/minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors",
+    "url": "https://www.modelscope.cn/api/v1/models/alex191/minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors/repo?Revision=master&FilePath=minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors&download=true",
+    "size": 20970379632
+  },
+  {
+    "dest": "models/tela/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "url": "https://www.modelscope.cn/api/v1/models/AI25266782/qwen3vl_32b_minimax_h3_int8_convrot.safetensors/repo?Revision=master&FilePath=qwen3vl_32b_minimax_h3_int8_convrot.safetensors&download=true",
+    "size": 27141342152
+  },
+  {
+    "dest": "models/tela/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+    "url": "https://www.modelscope.cn/api/v1/models/sunwenkun/MiniMax-H3/repo?Revision=master&FilePath=minimax_h3_video_vae_int8_convrot.safetensors&download=true",
+    "size": 2811065184
+  },
+  {
+    "dest": "models/tela/vae/minimax_h3_audio_vae_fp32.safetensors",
+    "url": "https://www.modelscope.cn/api/v1/models/sunwenkun/MiniMax-H3/repo?Revision=master&FilePath=minimax_h3_audio_vae_fp32.safetensors&download=true",
+    "size": 605254808
+  },
+  {
+    "dest": "models/tela/loras/dmad_minimax_h3_4step_full_critic_comfyui.safetensors",
+    "url": "https://www.modelscope.cn/api/v1/models/ZhengmingYu-Community/DMAD/repo?Revision=master&FilePath=minimax_h3%2Fdmad_minimax_h3_4step_full_critic_comfyui.safetensors&download=true",
+    "size": 1956195976
+  }
+]
